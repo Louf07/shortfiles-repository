@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Class Toggle Example</title>
+    <style>
+        .colordiv {
+            width: 300px;
+            height: 200px;
+            background-color: blue;
+            display: block;
+            transition: width 0.5s, height 0.5s; /* Optional: adds a smooth transition */
+        }
+        .after {
+            width: 700px;
+            height: 500px;
+            background-color: red; /* Optional: changes color when toggled */
+        }
+    </style>
+</head>
+<body>
+    <!-- The button now calls the changecolor function directly without an extra arrow function -->
+    <button onclick="changecolor()" class="colorbtn">Change Color</button>
+    <div class="colordiv"></div>
+
+    <script>
+        function changecolor() {
+            // Corrected: getElementsByClassName returns a collection (array-like), so index [0] is needed.
+            const box = document.getElementsByClassName("colordiv")[0];
+            
+            // Corrected: Use classList.toggle to add or remove the "after" class efficiently.
+            box.classList.toggle("after");
+        }
+    </script>
+</body>
+</html>

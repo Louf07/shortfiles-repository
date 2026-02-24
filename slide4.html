@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Image Slider</title>
+<style>
+  /* Optional CSS to style the image and center it */
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+  }
+  .slide-image {
+    width: 400px;
+    height: 200px;
+    object-fit: cover; /* Ensures images cover the area nicely */
+    border: 2px solid #333;
+  }
+</style>
+</head>
+<body>
+
+<!-- HTML: A single image element with a unique name attribute -->
+<img name="slide" class="slide-image" src="image_1.jpg" alt="Slideshow Image">
+
+<!-- JavaScript: Embedded within the HTML file -->
+<script>
+  // List of image paths. Replace with your actual image file names/paths.
+  var images = ["image_1.jpg", "image_2.jpg", "image_3.jpg"];
+  var i = 0; // Start index
+
+  function swapImage() {
+    // Change the source of the image element named "slide"
+    document.slide.src = images[i];
+
+    // Increment the index, and reset to 0 if it exceeds the array length
+    if (i < images.length - 1) {
+      i++;
+    } else {
+      i = 0;
+    }
+
+    // Call this function again after a delay (e.g., every 3000 milliseconds or 3 seconds)
+    setTimeout("swapImage()", 3000);
+  }
+
+  // Start the slideshow when the window loads
+  window.onload = swapImage;
+</script>
+
+</body>
+</html>

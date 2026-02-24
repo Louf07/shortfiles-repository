@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        #btn2{
+            background-color: blueviolet;
+            width: 100px;
+            height: 200px
+        }
+        #num1,#num2{
+            border: 2px solid blue;
+            width: 200px;
+            height: 1.5em;
+            border-radius: 50px;
+        }
+        #input{
+            width:15em;
+            height:10em;
+            background-color:ghostwhite;
+            border-radius:4px solid blue;
+            border-radius: 50px
+        }
+        #display1{
+            width:15em;
+            height:10em;
+            background-color:ghostwhite;
+            border-radius:4px solid blue;
+            border-radius: 50px
+        }
+        #fade-box{
+            opacity: 0;
+            display: none;
+        }
+        #fade-box.fade-in{
+            display: block;
+            animation: fade in 0.7s ease-in forwards;
+        }
+        #addition11{
+            transition:1.5s;
+        }
+        #addition11: hover{background-color: greenyellow;
+          
+transform: scale(1.6);  
+
+        }
+    </style>
+<body style="background-color:bue ;"id="background">
+<h1>WELCOME</h1>
+<p id="par1">Paragraph 01</p>
+<p>Paragraph 02</p>
+<p>Paragraph 03</p>
+<p>Paragraph 04</p>
+<h1 id="title">HELLO WORLD</h1>
+<button onclick="alert(`you clickme`)">button</button>
+<button id="btnclick">HIDE THE NEXT PARAGRAPHY</button>
+<p id="clickedbtn">welcome to this website</p>
+<h2>MY NAME is UMUHIRE OBED fAUSTIN</h2>
+<p class="par1">HELLO</p>
+<p class="par2">HELLO1</p>
+<p class="par1">HELLO 2</p>
+<p class="par1">HELLO 3</p>
+   <br><br>
+<p id="par">original paragraphoriginal paragraph.original paragraph.original paragraph.original paragraph.original paragraph.original paragraph.original paragraph.original paragraph.original paragraph.original paragraph</p>
+<button id="btn">Change the paragraph</button><br><br><br><br>
+<script>
+    document.getElementById("btn").addEventListener("click",function()
+    {
+        document.getElementById("par").textContent="Louf hacker changed it ?"
+    })
+
+    document.getElementById("btnclick").addEventListener("click",function()
+    {
+        document.getElementById("clickedbtn").textContent="IS HIDDED?"
+    })
+ ////const hellos=document.getElementsByClassName('par1')
+////console.log(hellos);
+////document.getElementsByClassName('par1')[3].style.color="red";
+////document.getElementsByClassName('par1')[0].textContent="CHANGED BY JS"
+////console.log(document.querySelector(".par1"))
+//document.querySelectorAll(".par1").style.color="greenyellow"
+///document.getElementById("btn") .onclick = function(){
+    //alert("clicked me ");
+///}
+  
+///document.getElementById("btn2").addEventListerner ("click",function(){
+    ///alert("clicked me");
+///})
+  
+///const btn=document.getElementById("btn") ;
+///btn.addEventsListener("click",function() {
+ ///  document.getElementById("text").textContent="you clicked the button"
+///})
+
+</script>
+
+<input type="text"id="input"placeholder="Write  your  comment"><br>
+<span id="display1"></span>
+<script>
+  const input=document.getElementById("input");
+  input.addEventListener("change",function() {
+      document.getElementById("display1").innerHTML
+         =input.value
+  })  
+
+
+
+
+</script>
+<br><br>
+<br><br><br><br><br><br><br><br><br>
+
+
+
+<button id="plus">plus</button>
+<button id="minus">minus</button>
+<p id="display2"></p>
+    <script>
+ let num=0;
+ document.getElementById("display2").innerHTML
+ =num;
+document.getElementById("plus").addEventListener("click",function(){
+    num=num+1;
+    document.getElementById("display2").innerHTML
+    =num;
+})
+document.getElementById("minus").addEventListener("click",function(){
+    num=num-1;
+    document.getElementById("display2").innerHTML
+    =num;
+})
+ </script>
+<input type="number"id="num1"placeholder="ENTER FIRST NUMBER"><br><br><br>
+
+<input type="number"id="num2"placeholder="ENTER SECOND NUMBER"><br><br><br>
+<button id="multi">MULTIPLAY</button>
+<button id="add">ADDITION</button>
+<button id="div">DIVISION</button>
+<button id="sub">SUBSTRACTION</button>
+<p id="multiplication">WAIT TO SEE ANSWER FOR:MULTIPLICATION :</p>
+<p id="addition">WAIT TO SEE ANSWER FOR:ADDITION</p>
+<p id="division">WAIT TO SEE ANSWER FOR:DIVISION</p>
+<p id="substraction">WAIT TO SEE ANSWER FOR:SUBSTRACTION</p>
+
+<script>
+  ////////////multiplication
+  document.getElementById("multi").addEventListener("click",
+
+    function(){let num1=document.getElementById("num1") .value;
+
+  let num2=document.getElementById("num2") .value;
+
+     let answer=num1*num2;
+
+        document.getElementById("multiplication").innerHTML
+
+        =`multiplication answer  for${num1}x${num2}is${answer}`
+        
+    })
+  ///////////////addition
+
+  document.getElementById("add").addEventListener("click",
+
+    function(){let num1=document.getElementById("num1") .value;
+
+  let num2=document.getElementById("num2") .value;
+
+     let answer=Number(num1)+Number(num2);
+
+        document.getElementById("addition").innerHTML
+
+        =`addition answer for${num1}+${num2}is${answer}`
+        
+    })
+  /////////////////////////division
+document.getElementById("div").addEventListener("click",
+
+ function(){let num1=document.getElementById("num1") .value;
+
+  let num2=document.getElementById("num2") .value;
+
+     let answer=Number(num1)/Number(num2);
+
+        document.getElementById("division").innerHTML
+
+        =`division answer  for ${num1}  didided by  ${num2}  is ${answer}`
+        
+    })
+////////////////////////////
+document.getElementById("sub").addEventListener("click",
+
+ function(){let num1=document.getElementById("num1") .value;
+
+  let num2=document.getElementById("num2") .value;
+
+     let answer=Number(num1)-Number(num2);
+
+        document.getElementById("substraction").innerHTML
+
+        =`substraction answer for ${num1}  -  ${num2} is ${answer}`
+        
+    })
+
+
+
+
+
+
+
+
+</script>
+
+<button id="change">CHANGE BACKGROUND</button>
+<button id="back">BACK</button>
+<script >
+    document.getElementById("change").addEventListener("click",function(){
+   
+    document.getElementById("background").style.backgroundColor="blue";fontFamily="fantasy"
+    
+})
+    document.getElementById("back").addEventListener("click",function(){
+   
+    document.getElementById("background").style.backgroundColor="white"
+    
+})
+</script>
+
+
+<div id="fade-box">this div element that animates</div>
+
+
+
+
+
+<input type="text"id="input2"placeholder="enter first name" requiredname="">
+<button id="save" >SAVE</button>
+<p id="displayinput"></p>
+
+<script>
+   document.getElementById("save").addEventListener("click",function(){
+    const input2=document.getElementById("input2");
+    document.getElementById("displayinput").input2.value;
+   }) 
+</script>
+
+<h1>exercise on 23/02/2026</h1>
+
+<input type="number" id="number11"placeholder="ENTER FIRST NUMBER"style="width: 900px;height: 60px;"><br><br>
+<input type="number" id="number12"placeholder="ENTER SECOND NUMBER"style="width: 900px;height: 70px;"><br><br>
+<button id="addition11"style="width: 200px;height: 50px;">+</button>
+<p id="displayaddition"></p>
+<script>
+   
+document.getElementById("addition11").addEventListener("click",function() {
+     let num11=document.getElementById("number11").value;
+    let num12=document.getElementById("number12").value;
+   let sum=Number(num11) + Number(num12);
+   document.getElementById("displayaddition").style.backgroundColor="blue";
+   document.getElementById("displayaddition").innerHTML
+  =`addition answer for${num11}+${num12}is${sum}`;
+})
+</script>
+</body>
+</html>

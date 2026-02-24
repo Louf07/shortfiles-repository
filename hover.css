@@ -1,0 +1,7 @@
+.dropdown { position: relative; display: inline-block; } /* Container */
+        .dropdown-button { padding: 10px; cursor: pointer; }          /* Button */
+        .dropdown-content { display: none; position: absolute; background: #f9f9f9; min-width: 100px; } /* Menu hidden by default */
+        .dropdown-content a { color: black; padding: 5px 10px; text-decoration: none; display: block; } /* Links */
+        
+        .dropdown:hover .dropdown-content { display: block; } /* Show menu on hover */
+        .dropdown:hover .dropdown-button { background: #ddd; } /* Button hover effect */

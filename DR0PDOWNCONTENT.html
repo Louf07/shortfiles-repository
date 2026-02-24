@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>dropdown</title>
+	<style>
+		body{
+			background-color:white ;
+		}
+		ul{
+			list-style-type: none;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			background-color: powderblue;
+			text-decoration: none;
+		}
+		li{
+			float: left;
+		}
+		li a{
+			display: block;
+			color: white;
+			text-align: center;
+			padding: 14px 16px;
+			text-decoration: none;
+		}
+		li a: hover{
+			background-color: red;
+		}
+		.dropdown-content a{
+			color: black;
+			padding: 12px 16px;
+			border: 1px solid black;
+			display: block;
+			text-align: left;
+		}
+		.dropdown-content a: hover{
+			background-color: white;}
+
+		.dropdown:hover.dropdown-content{
+			display: inline;
+		}
+	</style>
+
+</head>
+<body>
+<ul>
+<li><a href="#HOME">HOME</a></li>	
+<li><a href="#HOME">NEWS</a></li>
+<li><a href="#HOME">GALLEY</a></li>
+
+<li class="dropdown">
+
+<a>department</a>
+<div class="dropdown-content">
+ <a href="#dept1">DEPT1</a>
+  <a href="#dept1">DEPT2</a>
+
+ <a href="#dept1">DEPT3</a>
+</div>
+</li>
+<li style="float: right;">
+	<a href="#contact">CONTACT US</a>
+</li>
+<li style="float: right;">
+	<a href="#contact"><img src="ad.jpg"></a>
+</li>
+<li class="dropdown"style="float: right;">
+	<a>log in</a>
+<div class="dropdown-content">
+<a href="#HOME">staff</a>
+<a href="#HOME">guest</a>
+<a href="#HOME">sign up</a>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Image Slider</title>
+</head>
+<body>
+
+    <!-- Image tag to display the slides. Name attribute is used for easy JS access. -->
+    <img name="slide" src="1men.jpg" width="400" height="200" alt="Image Slide">
+
+    <script>
+        // List of images to be displayed in the slider
+        var path = ["1men.jpg", "2men.jpg", "3men.jpg"];
+        var i = 0; // Start index
+
+        // Function to change the image
+        function swapImage() {
+            document.slide.src = path[i]; // Update the image source
+            
+            if (i < path.length - 1) {
+                i++; // Move to the next image
+            } else {
+                i = 0; // Loop back to the first image
+            }
+            
+            // Call the function again after 3 seconds (3000 milliseconds)
+            setTimeout(swapImage, 3000);
+        }
+
+        // Start the slideshow when the window loads
+        window.onload = swapImage;
+    </script>
+
+</body>
+</html>

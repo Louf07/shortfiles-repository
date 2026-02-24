@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Image Slide</title>
+    <style>
+        /* Container to hold all images and control the layout */
+        .slide-container {
+            display: flex; /* Uses Flexbox to align images horizontally */
+            justify-content: center; /* Centers the images within the container */
+            gap: 10px; /* Adds space between images */
+            overflow: hidden; /* Ensures images don't spill out of the container */
+            width: 100%;
+            max-width: 900px; /* Optional: Sets a maximum width for the whole slide */
+            margin: 20px auto; /* Centers the container on the page */
+        }
+
+        /* Styling for the individual images */
+        .slide-image {
+            width: 300px; /* Adjust width as needed */
+            height: auto; /* Maintains aspect ratio */
+            display: block; /* Helps with layout consistency */
+            border-radius: 8px; /* Optional: Adds rounded corners */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Optional: Adds a subtle shadow */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Replace 'image1.jpg', 'image2.jpg', 'image3.jpg' with your actual image paths or URLs -->
+        <img src="1men.jpg" alt="Description of image 1" class="slide-image">
+        <img src="2men.jpg" alt="Description of image 2" class="slide-image">
+        <img src="3men.jpg" alt="Description of image 3" class="slide-image">
+    </div>
+
+</body>
+</html>

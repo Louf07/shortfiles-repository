@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style >
+		.colordiv{
+			width: 300px;
+			height: 200px;
+			background-color: blue;
+			display: block;
+		}
+		.after{
+			width: 700px;
+			height: 500px;
+		}
+	</style>
+</head>
+<body>
+<button onclick="changecolor=()=>"class="colorbtn">change color</button>
+<div class="colordiv"></div>
+<script>
+	function changecolor(){
+		const box=document.getElementByClassName("colordiv");
+		box[0].class.slist.toggle("after");
+	}
+</script>
+</body>
+</html>

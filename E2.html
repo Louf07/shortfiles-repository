@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Health Portal</title>
+    <style>
+        /* CSS for styling and hover effects [1, 6, 12] */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        
+        .navbar { background-color: #333; overflow: hidden; }
+        .navbar a { float: left; display: block; color: white; text-align: center; padding: 14px 16px; text-decoration: none; transition: 0.3s; }
+        
+        /* Hover navigation effect [12] */
+        .navbar a:hover { background-color: #ddd; color: black; }
+        
+        .container { padding: 20px; }
+        .search-box { margin-bottom: 20px; }
+        input[type=text] { padding: 10px; width: 300px; }
+        button { padding: 10px; cursor: pointer; }
+        #result { margin-top: 20px; font-weight: bold; padding: 15px; border-radius: 5px; display: none;}
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar [6, 10] -->
+    <div class="navbar">
+        <a href="#home">Home</a>
+        <a href="#search">Disease Search</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="container">
+        <h1>E-Health Disease Checker</h1>
+        
+        <!-- Search Section [7] -->
+        <div class="search-box">
+            <input type="text" id="diseaseInput" placeholder="Enter disease (e.g., Fever, Cold)">
+            <button onclick="searchDisease()">Search</button>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // JavaScript for functionality and conditions [8]
+        function searchDisease() {
+            let input = document.getElementById('diseaseInput').value.toLowerCase();
+            let resultDiv = document.getElementById('result');
+            let medicine = "";
+            let effect = "";
+
+            // If conditions to map diseases [8]
+            if (input === "fever") {
+                medicine = "Paracetamol";
+                effect = "Reduces temperature and pain";
+            } else if (input === "cold") {
+                medicine = "Cetirizine";
+                effect = "Relieves sneezing and runny nose";
+            } else if (input === "headache") {
+                medicine = "Ibuprofen";
+                effect = "Reduces pain and inflammation";
+            } else {
+                medicine = "Not Found";
+                effect = "Please consult a doctor";
+            }
+
+            // Display results
+            resultDiv.style.display = "block";
+            resultDiv.style.backgroundColor = (medicine === "Not Found") ? "#ffcccc" : "#e2f8e2";
+            resultDiv.innerHTML = `Disease: ${input.toUpperCase()}<br>Medicine: ${medicine}<br>Effect: ${effect}`;
+        }
+    </script>
+
+</body>
+</html>
