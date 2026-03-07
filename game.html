@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polyglot Racer</title>
+    <style>
+        body { background: #222; margin: 0; overflow: hidden; font-family: 'Courier New', Courier, monospace; }
+        #gameCanvas { display: block; background: #666; margin: 0 auto; border: 4px solid #fff; }
+        .ui { position: absolute; top: 20px; left: 20px; color: white; background: rgba(0,0,0,0.5); padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="ui">
+        <h2>POLYGLOT RACER</h2>
+        <p>Score: <span id="score">0</span></p>
+        <p>Controls: Use Left/Right Arrows</p>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+
+        canvas.width = 600;
+        canvas.height = 400;
+
+        let score = 0;
+        let gameActive = true;
+
+        // Player Object
+        const player = {
+            x: canvas.width / 2 - 25,
+            y: canvas.height - 80,
+            w: 50,
+            h: 30,
+            color: '#ff0000',
+            speed: 5
+        };
+
+        // Obstacles
+        const obstacles = [];
+        const obstacleWidth = 60;
+        const obstacleHeight = 30;
+
+        // Input Handling
+        const keys = {};
+        window.addEventListener('keydown', e => keys[e.keyCode] = true);
+        window.addEventListener('keyup', e => keys[e.keyCode] = false);
+
+        function spawnObstacle() {
+            const lane = Math.floor(Math.random() * 3);
+            obstacles.push({
+                x: (lane * 200) + 70,
+                y: -50,
+                w: obstacleWidth,
+                h: obstacleHeight
+            });
+        }
+
+        function update() {
+            if (!gameActive) return;
+
+            // Move Player
+            if (keys[37] && player.x > 0) player.x -= player.speed;
+            if (keys[39] && player.x < canvas.width - player.w) player.x += player.speed;
+
+            // Move Obstacles
+            for (let i = 0; i < obstacles.length; i++) {
+                obstacles[i].y += 4 + (score / 10); // Speed increases with score
+
+                // Collision Detection
+                if (player.x < obstacles[i].x + obstacles[i].w &&
+                    player.x + player.w > obstacles[i].x &&
+                    player.y < obstacles[i].y + obstacles[i].h &&
+                    player.y + player.h > obstacles[i].y) {
+                    gameActive = false;
+                    alert("CRASH! Final Score: " + score);
+                    location.reload();
+                }
+
+                // Remove off-screen obstacles
+                if (obstacles[i].y > canvas.height) {
+                    obstacles.splice(i, 1);
+                    score++;
+                    scoreElement.innerText = score;
+                }
+            }
+        }
+
+        function draw() {
+            // Draw Road
+            ctx.fillStyle = "#444";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw Lanes
+            ctx.strokeStyle = "#fff";
+            ctx.setLineDash([20, 20]);
+            ctx.beginPath();
+            ctx.moveTo(200, 0); ctx.lineTo(200, canvas.height);
+            ctx.moveTo(400, 0); ctx.lineTo(400, canvas.height);
+            ctx.stroke();
+
+            // Draw Player (Car)
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.w, player.h);
+            ctx.fillStyle = "#000"; // Wheels
+            ctx.fillRect(player.x - 5, player.y + 5, 5, 10);
+            ctx.fillRect(player.x + player.w, player.y + 5, 5, 10);
+
+            // Draw Obstacles
+            ctx.fillStyle = "#00ff00";
+            obstacles.forEach(obs => {
+                ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+            });
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        setInterval(spawnObstacle, 1000);
+        gameLoop();
+    </script>
+
+    </body>
+</html>

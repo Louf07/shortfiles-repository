@@ -42,8 +42,35 @@
 transform: scale(1.6);  
 
         }
+
+        @media (max-width: 768px){
+            body{
+                background-color: blue;
+            }
+        }
+
+.dark{
+    background-color: blue;
+}
+
+.content{
+    background-color: greenyellow;
+    width: 700px;
+    height: 400px;
+}
+
+.content2{
+    background-color: blue;
+    width: 200px;
+    height: 200px;
+}
+
+
+
+
     </style>
 <body style="background-color:bue ;"id="background">
+    <!----
 <h1>WELCOME</h1>
 <p id="par1">Paragraph 01</p>
 <p>Paragraph 02</p>
@@ -258,5 +285,267 @@ document.getElementById("addition11").addEventListener("click",function() {
   =`addition answer for${num11}+${num12}is${sum}`;
 })
 </script>
+<br><br><br>
+
+
+
+
+-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+
+<br><br>
+<input type="text"id="input222"placeholder="Write  your  comment"><br>
+<span id="display222222"></span>
+<script>
+  const input222=document.getElementById("input2222");
+  input.addEventListener("change",function() {
+      document.getElementById("display222222").innerHTML
+         =input222.value()
+  })  
+
+
+
+
+</script>
+<table style="background-color:blueviolet">
+<br><br><tr><td>
+<input type="search" id="search"placeholder="SEACH ANY THING"style="width: 700px;border-radius:10px;height:10px">\
+ <button id="getsearch"style="width:100px"height:10px>GET READY FOR OUTPUT</button>
+ <p id="smalaria"style="display: none;"> malaria</p>
+ <p id="smalaria2"style="display: none;">malaria2</p>
+ <p id="smalaria3"style="display: none;"> malaria3</p>
+   <script>
+   
+    document.getElementById("getsearch").addEventListener("click",
+        function(){
+             let search=document.getElementById("search").value;
+             
+            if(search === "malaria"){
+                document.getElementById("smalaria").style.display="block";
+            }else if(search ==="malaria2"){
+                document.getElementById("smalaria2").style.display="block";
+            }else if(search==="obed"){
+                 document.getElementById("search").value="error".style.color="red";
+
+            }
+            else{
+                document.getElementById("smalaria3").style.display="block";
+            }
+        })
+</script>
+</td></tr></table>
+<br><br>
+<p id="msg">hello</p>
+<p id="msg2">hello <span>jun</span></p>
+<script>
+    document.getElementById("msg").textContent="updated!";
+     document.getElementById("msg2").innerHTML="updated!2";
+     const msg11=document.getElementById("msg").textContent;
+     console.log(msg11)
+      const msg2=document.getElementById("msg2").innerHTML;
+     console.log(msg2)
+</script>
+
+<button id="junbtn">clixk</button>
+<p id="junp1">hello</p>
+<script >
+    document.getElementById("junbtn").addEventListener("click",function(){
+        document.getElementById("junp1").textContent="you clicked the button"
+    })
+</script>
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+<input type="search" id="search" placeholder="SEARCH ANY THING" style="width: 700px;">
+<button id="getsearch">GET READY FOR OUTPUT</button>
+
+ Added a container to hide/show results easily 
+<div id="results">
+    <p id="smalaria" style="display: none;">malaria result</p>
+    <p id="smalaria2" style="display: none;">malaria2 result</p>
+    <p id="smalaria3" style="display: none;">No result found</p>
+</div>
+
+<script>
+    document.getElementById("getsearch").addEventListener("click", function() {
+        // 1. Get the value INSIDE the function
+        let search = document.getElementById("search").value.toLowerCase();
+        
+        // 2. Hide all results first
+        document.getElementById("smalaria").style.display = "none";
+        document.getElementById("smalaria2").style.display = "none";
+        document.getElementById("smalaria3").style.display = "none";
+
+        // 3. Conditional logic
+        if (search === "malaria") {
+            document.getElementById("smalaria").style.display = "block";
+        } else if (search === "malaria2") {
+            document.getElementById("smalaria2").style.display = "block";
+        } else if (search !== "") {
+            // Only show "not found" if input isn't empty
+            document.getElementById("smalaria3").style.display = "block";
+            document.getElementById("smalaria3").innerText = "No results for: " + search;
+        }
+    });
+</script>
+<input type="text" id="nameinput">
+<script >
+    const nameinput=document.getElementById("nameinput").value;
+    document.getElementById("nameinput").value="hello"
+</script>
+<br><br><br><br><br><br><br>----->
+
+
+
+<!--ENTERED SARCH--->
+<input type="search" id="btncheck">
+<button id="btncheckclick">check</button>
+<p id="display-entered"></p>
+<script>
+    document.getElementById("btncheckclick").addEventListener("click",function()
+    {
+        const ibtncheck=document.getElementById("btncheck").value;
+        //document.getElementById("display-entered").innerHTML
+       // =document.getElementById("btncheck").value;
+        if(ibtncheck==="")
+        {
+        //document.getElementById("display-entered").textContent="please enter something" ;
+        alert("please enter something")
+        }else{
+            document.getElementById("display-entered").innerHTML=document.getElementById("btncheck").value; 
+        }
+    })
+</script>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<input type="text" id="inputfirstname"style="width: 500px;height: 40px;border-radius: 9px;"placeholder="ENTER FIRST NAME">
+<button id="savefirstname"style="width: 100px;height: 40px;border-radius: 9px;">save</button>
+<p id="displayfirstname"style="font-family: algerian;font-style: italic;color: blue;font-size: 23px;text-transform: uppercase;"></p>
+<br>
+<input type="text" id="lastname"style="width: 500px;height: 40px;border-radius: 9px;"placeholder="ENTER LAST NAME">
+<button id="savelastname"style="width: 100px;height: 40px;border-radius: 9px;">save</button>
+<p id="displaylastname"style="font-family: algerian;font-style: italic;color: blue;font-size: 23px;text-transform: uppercase;"></p>
+<script>
+   document.getElementById("savefirstname").addEventListener("click",function(){
+    const inputfirstname=document.getElementById("inputfirstname").value;
+    document.getElementById("displayfirstname").innerHTML
+    =` YOUR  FIRST NAME IS ${inputfirstname}`
+   });
+    document.getElementById("savelastname").addEventListener("click",function(){
+    const nputlastname=document.getElementById("lastname").value;
+    document.getElementById("displaylastname").innerHTML
+    =` YOUR  LAST NAME IS ${nputlastname}`
+   })
+
+
+
+
+</script>
+<br><br>
+<input type="text" id="province1"style="width: 500px;height: 40px;border-radius: 9px;"placeholder="ENTER PROVINCE">
+<button id="province2"style="width: 100px;height: 40px;border-radius: 9px;">save</button>
+<p id="province3"style="font-family: algerian;font-style: italic;color: blue;font-size: 23px;text-transform: uppercase;"></p>
+
+<script>
+   document.getElementById("province2").addEventListener("click",function(){
+    const province1=document.getElementById("province1").value;
+    document.getElementById("province3").innerHTML
+    =` YOUR  PROVINCE IS ${ province1}`
+   });
+    /*document.getElementById("savelastname").addEventListener("click",function(){
+    const nputlastname=document.getElementById("lastname").value;
+    document.getElementById("displaylastname").innerHTML
+    =` YOUR  LAST NAME IS ${nputlastname}`
+   })*/
+
+
+
+
+</script>
+<br>
+<div id="parag">hello</div>
+<button id="paragc">click</button>
+<script>
+    document.getElementById("paragc").addEventListener("click",function(){
+        document.getElementById("parag").style.backgroundColor="red";
+       
+    })
+
+    
+</script>
+
+
+
+<p id="mybox" style="width:200px;"> hello</p>
+<button onclick="change()">click</button>
+<script>
+  function change() {
+        document.getElementById("mybox") .classList="dark"
+    }  
+
+
+
+
+
+
+
+
+
+</script>
+<br>
+<div id="divcontent"class="content2">hello</div>
+  <button onclick="divbox()">change the box styles</button>
+  <script>
+      function divbox(){
+        document.getElementById("divcontent").classList = "content";
+    }  
+
+
+  </script>
+  <br><br><br><br>
+  <img src="1men.jpg"id="img">
+  <button onclick="changeImage()">change</button>
+   <script>
+      function changeImage(){
+        const img=document.getElementById("img");
+        //document.getElementById("img").setAttribute("src","2men.jpg")
+    }  
+if ( img.getAttribute("src") === "1men.jpg") {
+   img.setAttribute("src","2men.jpg");
+} else {
+     img.setAttribute("src","2men.jpg");
+};
+
+  </script>
+<button onclick="seeinterval()">start the journe</button>
+
+  <p id="displawelcome"></p>
+  <script>
+    //const res=confirm("do you love obed")
+   /// setTimeout(function(){
+        //prompt("how are you ")
+   // },1000)
+
+let i=0;
+    setInterval(function seeinterval(){
+        
+//console.log("how are you"+i)
+        document.getElementById("displawelcome").innerHTML=`how are you ${i}`;
+        i++
+    },1000)
+  </script>
+  <button onclick="obed2()">view more</button>
+  <p> see other person characteristics:<span id="obed"></span></p>
+  <script>
+   
+    let person={
+        name:"obed",
+        age:34
+    }
+
+
+console.log(person);
+
+
+      let colors=["blue","red"]
+      console.log(colors)
+    
+  </script>
 </body>
 </html>
